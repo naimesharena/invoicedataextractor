@@ -1,0 +1,8 @@
+rapidocr-onnxruntime>=1.3.0
+opencv-python-headless>=4.8.0
+numpy>=1.24
+
+# Optional: reads local-language labels (Gujarati / Hindi / ...) on
+# invoices, requires internet on first run to download the models:
+#   pip install paddleocr paddlepaddle
+#   python extract_invoices.py photo.jpg --engine paddle --lang gu

@@ -1,0 +1,7 @@
+bill_no,date,customer_name,village,item_no,product_name,packing,qty_pieces,rate_per_kg_l,amount_inr,subtotal_inr,sgst_inr,cgst_inr,grand_total_inr,gstin
+100,02/07/2026,Vanabhai Chaudhary,Phulwada,1,Jori/Zori (250ml/gm),250,7,400,3050.85,6440.68,579.66,579.66,7600.00,24BJLPC0371H1ZK
+100,02/07/2026,Vanabhai Chaudhary,Phulwada,2,Super ... (500ml/gm),500,20,200,3389.83,6440.68,579.66,579.66,7600.00,24BJLPC0371H1ZK
+101,03/09/2026,Ramsinh,Phulwada,1,New/Bu... (50gm/ml),50,40,100,3389.63,7627.12,686.44,686.44,9000.00,24BJLPC0371H1ZK
+101,03/09/2026,Ramsinh,Phulwada,2,Super ... (100gm/ml),100,5,100,4237.49,7627.12,686.44,686.44,9000.00,24BJLPC0371H1ZK
+102,03/09/2026,Anil Patel,Malva,1,(unclear — 100gm/ml pack),100,50,100,4237.79,5084.76,457.62,457.62,6000.00,24BJLPC0371H1ZK
+102,03/09/2026,Anil Patel,Malva,2,Tapor/2-piece (5kg/L pack),5,5,10,846.97,5084.76,457.62,457.62,6000.00,24BJLPC0371H1ZK

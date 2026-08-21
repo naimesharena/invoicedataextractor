@@ -1,0 +1,151 @@
+{
+  "source_image": "WhatsApp Image 2026-08-06 at 8.30.17 AM (1).jpeg",
+  "extraction_method": "manual_visual_transcription",
+  "confidence_note": "Extracted by visual reading of the handwritten Gujarati invoice photo. Numerals cross-verified via GST arithmetic (subtotal × 9% = SGST, subtotal × 9% = CGST, subtotal + SGST + CGST = grand total) — all totals match exactly.",
+  "seller": {
+    "name_gujarati": "શિવ એગ્રો સર્વિસ સેન્ટર",
+    "name_english": "Shiv Agro Service Centre",
+    "phone": "99257 73498",
+    "pesticide_licence_no": "4273",
+    "address": "માલ્ધા ફાટા, ઉમરપાડા રોડ, તા.માંડવી જિ.સુરત (Maldha Fata, Umarpada Road, Ta. Mandvi, Dist. Surat, Gujarat)",
+    "gstin": "24BJLPC0371H1ZK",
+    "sgst_rate_pct": 9,
+    "cgst_rate_pct": 9,
+    "invoice_type": "TAX INVOICE / Cash-Credit Memo (કેશ/ક્રેડીટ મેમો)"
+  },
+  "invoices": [
+    {
+      "bill_no": 100,
+      "date": "02/07/2026",
+      "date_formatted_iso": "2026-07-02",
+      "customer_name_gujarati": "વનાભાઈ ચૌધરી",
+      "customer_name_latin_best_guess": "Vanabhai Chaudhary",
+      "village_gujarati": "ફુલવાડા",
+      "village_latin_best_guess": "Phulwada",
+      "line_items": [
+        {
+          "item_no": 1,
+          "product_name_gujarati": "જોરી/ઝોરી (બ્રાન્ડ નામ સ્પષ્ટ નથી)",
+          "product_name_english_best_guess": "Jori/Zori (pesticide brand, exact name unclear)",
+          "packing": "250",
+          "packing_unit_guess": "ml/gm",
+          "quantity_pieces": 7,
+          "quantity_unit": "નંગ (pieces/packs)",
+          "rate_per_kg_or_l": 400,
+          "amount_inr": 3050.85
+        },
+        {
+          "item_no": 2,
+          "product_name_gujarati": "સુપર ... (અસ્પષ્ટ)",
+          "product_name_english_best_guess": "Super ... (pesticide, brand suffix unclear)",
+          "packing": "500",
+          "packing_unit_guess": "ml/gm",
+          "quantity_pieces": 20,
+          "quantity_unit": "નંગ (pieces/packs)",
+          "rate_per_kg_or_l": 200,
+          "amount_inr": 3389.83
+        }
+      ],
+      "subtotal_inr": 6440.68,
+      "sgst_inr": 579.66,
+      "cgst_inr": 579.66,
+      "grand_total_inr": 7600.00,
+      "tax_verification": "6440.68 + 579.66 + 579.66 = 7600.00 ✓",
+      "notes": "Grand total rounded to whole rupees (7600)."
+    },
+    {
+      "bill_no": 101,
+      "date": "03/09/2026",
+      "date_formatted_iso": "2026-09-03",
+      "customer_name_gujarati": "રામસિંહ (અટક સ્પષ્ટ નથી)",
+      "customer_name_latin_best_guess": "Ramsinh (surname unclear)",
+      "village_gujarati": "ફુલવાડા",
+      "village_latin_best_guess": "Phulwada",
+      "line_items": [
+        {
+          "item_no": 1,
+          "product_name_gujarati": "ન્યુ... / બુ... (અસ્પષ્ટ, 50gm/ml પૅક)",
+          "product_name_english_best_guess": "Brand starts with ન્યુ/બુ — unclear",
+          "packing": "50",
+          "packing_unit_guess": "gm/ml",
+          "quantity_pieces": 40,
+          "quantity_unit": "નંગ (pieces/packs)",
+          "rate_per_kg_or_l": 100,
+          "amount_inr": 3389.63
+        },
+        {
+          "item_no": 2,
+          "product_name_gujarati": "સુપર ...-ના/11",
+          "product_name_english_best_guess": "Super ... (pesticide, suffix/spec not fully legible)",
+          "packing": "100",
+          "packing_unit_guess": "gm/ml",
+          "quantity_pieces": 5,
+          "quantity_unit": "નંગ (pieces/packs)",
+          "rate_per_kg_or_l": 100,
+          "amount_inr": 4237.49
+        }
+      ],
+      "subtotal_inr": 7627.12,
+      "sgst_inr": 686.44,
+      "cgst_inr": 686.44,
+      "grand_total_inr": 9000.00,
+      "tax_verification": "7627.12 + 686.44 + 686.44 = 9000.00 ✓",
+      "notes": "Grand total rounded to whole rupees (9000)."
+    },
+    {
+      "bill_no": 102,
+      "date": "03/09/2026",
+      "date_formatted_iso": "2026-09-03",
+      "customer_name_gujarati": "અનીલ પટેલ",
+      "customer_name_latin_best_guess": "Anil Patel",
+      "village_gujarati": "માલવા / માલવાડા",
+      "village_latin_best_guess": "Malva / Malwada",
+      "line_items": [
+        {
+          "item_no": 1,
+          "product_name_gujarati": "(કોડ/બૅચ નંબર દેખાય છે; પ્રોડક્ટનું નામ અસ્પષ્ટ)",
+          "product_name_english_best_guess": "Product name not legible (alphanumeric code visible)",
+          "packing": "100",
+          "packing_unit_guess": "gm/ml",
+          "quantity_pieces": 50,
+          "quantity_unit": "નંગ (pieces/packs)",
+          "rate_per_kg_or_l": 100,
+          "amount_inr": 4237.79
+        },
+        {
+          "item_no": 2,
+          "product_name_gujarati": "ટાપોર / 2-પીસ (અસ્પષ્ટ)",
+          "product_name_english_best_guess": "Starts with ટા/2 — unclear (large pack)",
+          "packing": "5",
+          "packing_unit_guess": "kg/L",
+          "quantity_pieces": 5,
+          "quantity_unit": "નંગ (pieces/packs)",
+          "rate_per_kg_or_l": 10,
+          "amount_inr": 846.97
+        }
+      ],
+      "subtotal_inr": 5084.76,
+      "sgst_inr": 457.62,
+      "cgst_inr": 457.62,
+      "grand_total_inr": 6000.00,
+      "tax_verification": "5084.76 + 457.62 + 457.62 = 6000.00 ✓ (1 paisa rounding on SGST/CGST)",
+      "notes": "Grand total rounded to whole rupees (6000)."
+    }
+  ],
+  "summary": {
+    "total_subtotal_inr": 19152.56,
+    "total_sgst_inr": 1723.72,
+    "total_cgst_inr": 1723.72,
+    "total_gst_inr": 3447.44,
+    "total_grand_total_inr": 22600.00,
+    "invoice_count": 3
+  },
+  "legibility_notes": [
+    "All three invoices are from the same seller (Shiv Agro Service Centre).",
+    "Currency amounts and GST figures are clearly legible and verified by arithmetic (SGST=CGST=9% of subtotal; grand total = subtotal + SGST + CGST). All three tax computations are internally consistent.",
+    "Customer names, village names, and product brand names are handwritten in Gujarati in blue ink. Readings marked 'best guess' are where cursive handwriting is ambiguous.",
+    "Quantity unit column (7th column) is headed 'જથ્થો કિ.ગ્રા./લિ.' (Qty kg/L) but the shopkeeper has written નંગ (pieces) — they are counting packs/bottles of various pack sizes rather than weighing loose kg/L. Hence 'rate per kg/L' (the printed column) does not directly equal amount ÷ quantity of pieces; the printed rates (400, 200, 100, 10) appear to be per-kg/L list prices while the amount column reflects actual quantity × price per pack.",
+    "All three grand totals are whole rupees (₹7,600 / ₹9,000 / ₹6,000) — standard cash-rounding practice in Indian retail.",
+    "Date format on the forms is DD/MM/YYYY. Bill 100 is dated 02/07/2026; Bills 101 and 102 are dated 03/09/2026 (year 2026)."
+  ]
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+debug_crops/
+output.json
+output.csv
+output.md
+/tmp/
+.DS_Store

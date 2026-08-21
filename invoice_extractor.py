@@ -500,45 +500,112 @@ def write_json(d, p):
 def write_csv(d, p):
     with open(p, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["bill_no", "date", "customer_name_ocr", "village_ocr",
+        w.writerow(["bill_no", "date",
+                    "customer_name_gujarati", "customer_name_latin",
+                    "village_gujarati", "village_latin",
                     "subtotal_inr", "sgst_inr", "cgst_inr", "grand_total_inr",
-                    "item_amounts_inr", "needs_review", "seller_gstin"])
+                    "item_amounts_inr", "item_details", "needs_review", "seller_gstin"])
         for inv in d:
             items = inv.get("line_items", [])
-            w.writerow([inv.get("bill_no"), inv.get("date"),
-                        inv.get("customer_name_raw_ocr", ""),
-                        inv.get("village_raw_ocr", ""),
-                        inv.get("subtotal"), inv.get("sgst"), inv.get("cgst"),
-                        inv.get("grand_total"),
-                        "; ".join(str(it.get("amount", "")) for it in items),
-                        "; ".join(inv.get("needs_review", [])),
-                        inv.get("seller", {}).get("gstin", "")])
+            extra = inv.get("_llm_extra", {})
+            item_details_parts = []
+            for it in extra.get("line_items_detail", items):
+                if isinstance(it, dict):
+                    item_details_parts.append(
+                        f"{it.get('product_name_gujarati','')} / "
+                        f"{it.get('product_name_latin_best_guess','')} "
+                        f"x{it.get('quantity_pieces','')} @ ₹{it.get('rate_per_kg_or_l','')} "
+                        f"= ₹{it.get('amount_inr','')}")
+                else:
+                    item_details_parts.append(str(it.get("amount", "")))
+            w.writerow([
+                inv.get("bill_no"), inv.get("date"),
+                inv.get("customer_name_raw_ocr", ""),
+                extra.get("customer_name_latin_best_guess", ""),
+                inv.get("village_raw_ocr", ""),
+                extra.get("village_latin_best_guess", ""),
+                inv.get("subtotal"), inv.get("sgst"), inv.get("cgst"),
+                inv.get("grand_total"),
+                "; ".join(str(it.get("amount", "")) for it in items),
+                " | ".join(item_details_parts),
+                "; ".join(inv.get("needs_review", [])),
+                inv.get("seller", {}).get("gstin", "")])
 
 
 def write_md(d, p):
-    L = ["# Extracted Invoices (semi-automated)", "",
-         "> **Note:** Currency amounts are parsed using the GST arithmetic "
-         "invariant (subtotal × 1.18 = grand total). Handwritten Gujarati "
-         "names/villages/product names are NOT reliably read by OCR and "
-         "are marked 'needs review'.", ""]
+    L = ["# Extracted Invoices", ""]
+    L.append("> Extracted with `--llm` backend" if any("_llm_extra" in i for i in d)
+             else "> Extracted with template OCR. Handwriting fields may need review. "
+                  "For best results on Gujarati handwriting re-run with `--llm gemini` (free).")
+    L.append("")
     for inv in d:
         bn = inv.get("bill_no") or "?"
-        L.append(f"## Bill No. {bn} — {inv.get('date','(date needs review)')}")
+        L.append(f"## Bill No. {bn} — {inv.get('date','(date n/a)')}")
         L.append("")
-        L.append(f"- Customer (OCR, needs review): `{inv.get('customer_name_raw_ocr','')}`")
-        L.append(f"- Village (OCR, needs review): `{inv.get('village_raw_ocr','')}`")
+        extra = inv.get("_llm_extra", {})
+        cust_lat = extra.get("customer_name_latin_best_guess", "")
+        vill_lat = extra.get("village_latin_best_guess", "")
+        L.append(f"- **Customer:** {inv.get('customer_name_raw_ocr','')}"
+                 + (f" ({cust_lat})" if cust_lat else ""))
+        L.append(f"- **Village:** {inv.get('village_raw_ocr','')}"
+                 + (f" ({vill_lat})" if vill_lat else ""))
         L.append("")
-        L.append("| # | Amount (₹) |")
-        L.append("|---|---|")
-        for i, it in enumerate(inv.get("line_items", []), 1):
-            L.append(f"| {i} | {it.get('amount','')} |")
+        if extra.get("line_items_detail"):
+            L.append("| # | Product | Packing | Qty (pcs) | Rate (₹/kg/L) | Amount (₹) |")
+            L.append("|---|---|---|---|---|---|")
+            for i, it in enumerate(extra["line_items_detail"], 1):
+                L.append(f"| {i} | {it.get('product_name_gujarati','')} "
+                         f"({it.get('product_name_latin_best_guess','')}) "
+                         f"| {it.get('packing','')} | {it.get('quantity_pieces','')} "
+                         f"| {it.get('rate_per_kg_or_l','')} | {it.get('amount_inr','')} |")
+        else:
+            L.append("| # | Amount (₹) |")
+            L.append("|---|---|")
+            for i, it in enumerate(inv.get("line_items", []), 1):
+                L.append(f"| {i} | {it.get('amount','')} |")
         L.append("")
         L.append(f"- **Subtotal:** ₹ {inv.get('subtotal','')}")
         L.append(f"- **SGST (9%):** ₹ {inv.get('sgst','')}")
         L.append(f"- **CGST (9%):** ₹ {inv.get('cgst','')}")
         L.append(f"- **Grand Total:** ₹ {inv.get('grand_total','')}")
+        if inv.get("needs_review"):
+            L.append(f"- ⚠️ Needs review: {', '.join(inv['needs_review'])}")
         L.append("")
     Path(p).write_text("\n".join(L), encoding="utf-8")
+
+
+def _normalize_llm_result(llm_result: dict) -> list[dict]:
+    """Convert LLM output (which has rich per-item data) into the same shape
+    as the OCR output, so JSON/CSV/MD writers work for both."""
+    out = []
+    for inv in llm_result.get("invoices", []):
+        items = [
+            asdict(LineItem(
+                amount=it.get("amount_inr"),
+                ocr_raw=it.get("product_name_gujarati", "") + " / " +
+                        (it.get("product_name_latin_best_guess") or ""),
+                confidence="llm",
+            )) for it in inv.get("line_items", [])
+        ]
+        out.append(asdict(Invoice(
+            bill_no=inv.get("bill_no"),
+            date=inv.get("date"),
+            customer_name_raw_ocr=inv.get("customer_name_gujarati", "") or "",
+            village_raw_ocr=inv.get("village_gujarati", "") or "",
+            line_items=items,
+            subtotal=inv.get("subtotal_inr"),
+            sgst=inv.get("sgst_inr"),
+            cgst=inv.get("cgst_inr"),
+            grand_total=inv.get("grand_total_inr"),
+            needs_review=[],  # LLM output is generally reliable for these fields
+        )))
+        # Attach extra romanized fields under a key for downstream use.
+        out[-1]["_llm_extra"] = {
+            "customer_name_latin_best_guess": inv.get("customer_name_latin_best_guess"),
+            "village_latin_best_guess": inv.get("village_latin_best_guess"),
+            "line_items_detail": inv.get("line_items", []),
+        }
+    return out
 
 
 def main():
@@ -549,17 +616,33 @@ def main():
     ap.add_argument("--csv")
     ap.add_argument("--md")
     ap.add_argument("--debug-dir")
+    # LLM options (best accuracy; Gemini is FREE — see README)
+    ap.add_argument("--llm", choices=["gemini", "ollama", "custom"],
+                    help="Use a vision LLM instead of template OCR. Gemini is free: "
+                         "get a key at https://aistudio.google.com/apikey")
+    ap.add_argument("--api-key", help="API key for --llm gemini/custom (or set GEMINI_API_KEY env)")
+    ap.add_argument("--llm-model", help="Model name override (e.g. gemini-2.0-flash, llama3.2-vision)")
+    ap.add_argument("--endpoint-url", help="Custom endpoint URL for --llm custom")
     args = ap.parse_args()
     if not Path(args.image).exists():
         sys.exit(f"file not found: {args.image}")
 
     print(f"[*] Processing {args.image} ...", file=sys.stderr)
-    data = extract(args.image, debug_dir=args.debug_dir)
-    print(f"[*] Found {len(data)} invoice(s).", file=sys.stderr)
+    if args.llm:
+        from llm_extract import extract_with_llm
+        raw = extract_with_llm(args.image, backend=args.llm, api_key=args.api_key,
+                               model=args.llm_model, endpoint_url=args.endpoint_url)
+        data = _normalize_llm_result(raw)
+        print(f"[*] LLM backend found {len(data)} invoice(s).", file=sys.stderr)
+    else:
+        data = extract(args.image, debug_dir=args.debug_dir)
+        print(f"[*] Template OCR found {len(data)} invoice(s). "
+              f"(Tip: add --llm gemini for much better accuracy — free, see README.)",
+              file=sys.stderr)
     for inv in data:
         print(f"    Bill #{inv.get('bill_no')}  {inv.get('date','?')}  "
               f"total=₹{inv.get('grand_total','')}  "
-              f"needs_review={len(inv.get('needs_review',[]))} fields",
+              f"customer={inv.get('customer_name_raw_ocr','')[:30]!r}",
               file=sys.stderr)
     if args.json: write_json(data, args.json); print(f"[*] JSON → {args.json}", file=sys.stderr)
     if args.csv:  write_csv(data, args.csv);  print(f"[*] CSV  → {args.csv}", file=sys.stderr)

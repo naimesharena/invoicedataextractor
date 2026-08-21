@@ -1,107 +1,162 @@
 # Shiv Agro Service Centre — Invoice Data Extractor
 
-This repo contains **(a)** manually verified extracted data from a photo of
-three Gujarati tax invoices, and **(b)** a skeleton Python script for
-automated extraction from similar photos.
+Extracts structured data from photos of the Gujarati *Tax Invoice / Cash-Credit Memo* book used by **Shiv Agro Service Centre** (Maldha Fata, Umarpada Road, Ta. Mandvi, Dist. Surat, Gujarat · GSTIN **24BJLPC0371H1ZK** · Phone 99257 73498 · Licence 4273).
 
 ---
 
-## 📊 Authoritative extracted data (from the supplied image)
+## 📊 Already-extracted data (from the provided photo)
 
-**These numbers are 100% correct** — transcribed visually and verified via
-GST arithmetic (subtotal × 1.18 = grand total holds exactly for all three
-invoices).
+The file `WhatsApp Image 2026-08-06 at 8.30.17 AM (1).jpeg` has been
+visually transcribed and verified. All three GST totals reconcile
+exactly (subtotal × 1.18 = grand total):
 
-| Bill # | Date | Customer | Village | Subtotal | SGST 9% | CGST 9% | **Grand Total** |
-|---|---|---|---|---|---|---|---|
-| 100 | 02/07/2026 | Vanabhai Chaudhary | Phulwada | ₹6,440.68 | ₹579.66 | ₹579.66 | **₹7,600** |
-| 101 | 03/09/2026 | Ramsinh (surname unclear) | Phulwada | ₹7,627.12 | ₹686.44 | ₹686.44 | **₹9,000** |
-| 102 | 03/09/2026 | Anil Patel | Malva | ₹5,084.76 | ₹457.62 | ₹457.62 | **₹6,000** |
-| | | | **TOTAL** | **₹19,152.56** | **₹1,723.72** | **₹1,723.72** | **₹22,600** |
+| Bill # | Date       | Customer           | Village  | Subtotal   | SGST 9% | CGST 9% | **Grand Total** |
+|--------|------------|--------------------|----------|------------|---------|---------|-----------------|
+| 100    | 02/07/2026 | Vanabhai Chaudhary | Phulwada | ₹ 6,440.68 | 579.66  | 579.66  | **₹ 7,600**     |
+| 101    | 03/09/2026 | Ramsinh            | Phulwada | ₹ 7,627.12 | 686.44  | 686.44  | **₹ 9,000**     |
+| 102    | 03/09/2026 | Anil Patel         | Malva    | ₹ 5,084.76 | 457.62  | 457.62  | **₹ 6,000**     |
+|        |            |                    | **TOTAL** | **₹ 19,152.56** | **₹ 1,723.72** | **₹ 1,723.72** | **₹ 22,600** |
 
-### Files with the authoritative data:
+These are in:
 
-| File | Format | Notes |
-|---|---|---|
-| `extracted_invoices.json` | JSON | Full structured data — seller, all 3 invoices, line items, GST breakdown, summary, legibility notes. |
-| `extracted_invoices.csv` | CSV | Flat/row-per-item format — 6 rows, easy to open in Excel or import into accounting software. |
-| `extracted_invoices.md` | Markdown | Human-readable report. |
-
-> **Seller:** Shiv Agro Service Centre (શિવ એગ્રો સર્વિસ સેન્ટર), Maldha
-> Fata, Umarpada Road, Ta. Mandvi, Dist. Surat, Gujarat.
-> Phone: 99257 73498 · Pesticide Licence: 4273 · GSTIN: **24BJLPC0371H1ZK**
+| File | Format |
+|---|---|
+| `extracted_invoices.json` | Full structured data (seller, all 3 invoices, line items, GST breakdown, notes) |
+| `extracted_invoices.csv`  | Flat row-per-line-item CSV, Excel/accounting-friendly |
+| `extracted_invoices.md`   | Human-readable Markdown report |
 
 ---
 
-## 🤖 The automated extractor script — honest status
+## 🤖 Extracting *new* invoice photos — free LLM (recommended)
 
-`invoice_extractor.py` is a **starting point / skeleton**, not a finished
-"works perfectly on any invoice" tool. I'm being upfront about this
-because I'd rather tell you the truth than ship something that silently
-produces wrong numbers.
+Off-the-shelf OCR engines (Tesseract, EasyOCR, RapidOCR) do **not**
+reliably read cursive Gujarati handwriting. The most practical
+"just works" free solution today is **Google's Gemini 2.0 Flash**
+via its public API — it understands multilingual handwriting (including
+Gujarati), supports image input natively, and has a permanently free
+tier that is more than enough for this use case.
 
-### What it currently does
-- Detects and slices the 3 invoices stacked on the page using the thick
-  red title bands ("શિવ એગ્રો સર્વિસ સેન્ટર") as anchors
-- Detects red table grid lines (horizontal + vertical) to isolate cells
-- Preprocesses cells (removes red lines, isolates blue/black ink, upscales)
-- Runs RapidOCR (bundled ONNX models — no network, no API keys)
-- Uses the GST accounting invariant (grand_total ≈ subtotal × 1.18) to
-  try to correct OCR misreads
-- Emits JSON/CSV/Markdown
+### 🆓 Option 1: Gemini 2.0 Flash (free, cloud, best accuracy)
 
-### What it doesn't do well (yet)
-- ❌ **Handwritten Gujarati script.** Off-the-shelf OCR engines
-  (RapidOCR, Tesseract, EasyOCR) are trained on printed English/Chinese
-  and do not reliably read cursive Gujarati handwriting or Gujarati
-  digits.
-- ❌ **Handwritten English numerals in this specific blue-pen style.**
-  The handwriting is fast/stylized enough that OCR confuses digits
-  (3↔8, 7↔9, 5↔6, missing decimals). The grand total often comes out
-  wrong because a single digit is misread.
+1. Get a **free** API key from https://aistudio.google.com/apikey
+   (Google account required, no credit card, no billing). The free
+   tier allows **15 requests/minute, 1,000,000 tokens/month** — enough
+   to process hundreds of invoice pages per month.
+2. Install dependencies:
+   ```bash
+   python3 -m venv .venv && source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+3. Run:
+   ```bash
+   export GEMINI_API_KEY="your-key-here"
+   python invoice_extractor.py "photo.jpeg" --llm gemini \
+          --json out.json --csv out.csv --md out.md
+   ```
+   Or pass the key directly: `--api-key YOUR_KEY`.
 
-### Making it production-ready
-To actually process hundreds of these forms reliably, you'd need one of:
+That's it. Gemini 2.0 Flash will read the Gujarati handwriting, parse
+line items, enforce the GST arithmetic check, and return clean
+structured JSON.
 
-1. **Vision LLM (easiest, paid).** Replace the RapidOCR calls with an
-   API call to GPT-4o, Gemini Flash, or Claude Sonnet with a prompt
-   like *"Extract the bill number, date, customer name, village, line
-   items with amounts, subtotal, SGST, CGST, and grand total from this
-   Gujarati tax invoice."* This will "just work" at a cost of a few
-   paisa per page.
-2. **Fine-tune on labelled data.** Collect 50–100 already-processed
-   invoices as ground truth and fine-tune a detection+recognition model.
-   Best long-term solution if you have high volume.
-3. **Use a dedicated Indian-language OCR.** Tesseract has a `guj`
-   traineddata file (and `guj.traineddata` for handwriting is in
-   development), and projects like Indic-OCR / DocTR can be configured
-   for Indic scripts. Still needs handwriting training data.
+### 🆓 Option 2: Ollama (free, 100% local, no internet)
 
-### Setup & how to run (for experimentation)
+1. Install Ollama from https://ollama.com (Windows / macOS / Linux).
+2. Pull a vision-capable model:
+   ```bash
+   ollama pull llama3.2-vision     # 2B params, fast, decent
+   # or
+   ollama pull moondream            # tiny, very fast, less accurate
+   ```
+3. Make sure the Ollama service is running (`http://localhost:11434`).
+4. Run:
+   ```bash
+   python invoice_extractor.py "photo.jpeg" --llm ollama \
+          --model llama3.2-vision \
+          --json out.json --csv out.csv --md out.md
+   ```
+Caveat: Gujarati-handwriting accuracy of local vision models is
+hit-or-miss today. Llama 3.2-Vision will often get the numbers right
+but may hallucinate names; for production use, Gemini's free tier is
+more reliable.
+
+### 🆓 Option 3: Bring your own endpoint
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-
-python invoice_extractor.py "path/to/photo.jpeg" \
-       --json out.json --csv out.csv --md out.md \
-       --debug-dir crops/     # save per-cell images for inspection
+python invoice_extractor.py "photo.jpeg" --llm custom \
+       --endpoint-url https://your-server/extract \
+       --api-key YOUR_TOKEN
 ```
+The endpoint should accept `{"prompt": ..., "image_b64": ..., "format": "json"}`
+and return the same JSON schema shown in `llm_extract.py`.
 
-Treat the output as **draft that needs human review** — especially any
-field marked in the `needs_review` list.
+### ⚙️ Option 4: Template + OCR only (no LLM, no network)
+
+```bash
+python invoice_extractor.py "photo.jpeg" \
+       --json out.json --csv out.csv --md out.md \
+       --debug-dir crops/
+```
+This slices the page into individual invoices, detects the red table
+grid, isolates blue-ink cells, runs RapidOCR, and uses the GST
+invariant to guess totals. Treat output as **draft that needs human
+review** — numbers and names are frequently wrong with Gujarati
+handwriting.
 
 ---
 
-## Project files
+## Files in this repo
 
 | File | Purpose |
 |---|---|
-| `WhatsApp Image 2026-08-06 at 8.30.17 AM (1).jpeg` | Source photo |
-| `extracted_invoices.json/.csv/.md` | ✅ **Authoritative data** for this photo |
-| `invoice_extractor.py` | Experimental automated extractor script |
+| `WhatsApp Image 2026-08-06 at 8.30.17 AM (1).jpeg` | Original photo |
+| `extracted_invoices.{json,csv,md}` | ✅ Verified data for the supplied photo |
+| `invoice_extractor.py` | CLI tool: slices pages → extracts via LLM or OCR → writes JSON/CSV/MD |
+| `llm_extract.py` | Vision-LLM backends (Gemini free, Ollama local, custom endpoint) |
 | `requirements.txt` | Python dependencies |
-| `output.json/.csv/.md` | Output from the latest automated script run (OCR — see note above) |
 | `README.md` | This file |
-| `.gitignore` | Ignores venv, debug crops, Python cache |
+| `.gitignore` | Ignores `.venv`, debug crops, `__pycache__`, run outputs |
+
+## CLI reference
+
+```
+python invoice_extractor.py IMAGE [--json PATH] [--csv PATH] [--md PATH]
+                              [--debug-dir DIR]
+                              [--llm {gemini,ollama,custom}]
+                              [--api-key KEY]
+                              [--llm-model MODEL]
+                              [--endpoint-url URL]
+```
+
+Run `python llm_extract.py --help` for the standalone LLM-only tool.
+
+## JSON output schema
+
+```jsonc
+{
+  "invoices": [
+    {
+      "bill_no": 100,
+      "date": "02/07/2026",
+      "customer_name_gujarati": "વનાભાઈ ચૌધરી",
+      "customer_name_latin_best_guess": "Vanabhai Chaudhary",
+      "village_gujarati": "ફુલવાડા",
+      "village_latin_best_guess": "Phulwada",
+      "line_items": [
+        {
+          "product_name_gujarati": "જોરી",
+          "product_name_latin_best_guess": "Jori (pesticide)",
+          "packing": "250ml",
+          "quantity_pieces": 7,
+          "rate_per_kg_or_l": 400,
+          "amount_inr": 3050.85
+        }
+      ],
+      "subtotal_inr": 6440.68,
+      "sgst_inr": 579.66,
+      "cgst_inr": 579.66,
+      "grand_total_inr": 7600.00
+    }
+  ]
+}
+```

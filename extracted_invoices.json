@@ -1,0 +1,144 @@
+{
+  "source_image": "WhatsApp Image 2026-08-06 at 8.30.17 AM (1).jpeg",
+  "extraction_method": "manual_visual_transcription_with_domain_knowledge",
+  "verification_notes": [
+    "Product/customer/village names corrected by domain expert who recognizes the shop's inventory and regular customers.",
+    "All GST arithmetic verified: subtotal × 9% = SGST, subtotal × 9% = CGST, subtotal + SGST + CGST = grand total (allowing ±1 paisa rounding).",
+    "All three grand totals are whole-rupee amounts (standard cash-rounding practice at this shop)."
+  ],
+  "seller": {
+    "name_gujarati": "શિવ એગ્રો સર્વિસ સેન્ટર",
+    "name_english": "Shiv Agro Service Centre",
+    "phone": "99257 73498",
+    "pesticide_licence_no": "4273",
+    "address_gujarati": "માલ્ધા ફાટા, ઉમરપાડા રોડ, તા.માંડવી જિ.સુરત",
+    "address_english": "Maldha Fata, Umarpada Road, Ta. Mandvi, Dist. Surat, Gujarat",
+    "gstin": "24BJLPC0371H1ZK",
+    "sgst_rate_pct": 9,
+    "cgst_rate_pct": 9,
+    "invoice_type": "TAX INVOICE / Cash-Credit Memo (કેશ/ક્રેડીટ મેમો)"
+  },
+  "invoices": [
+    {
+      "bill_no": 100,
+      "date": "02/07/2026",
+      "date_formatted_iso": "2026-07-02",
+      "customer_name_gujarati": "વનાભાઈ ચૌધરી",
+      "customer_name_latin": "Vanabhai Chaudhary",
+      "village_gujarati": "જાનવડી",
+      "village_latin": "Janvadi",
+      "line_items": [
+        {
+          "item_no": 1,
+          "product_code": "M-72",
+          "product_name_gujarati": "એમ૭૨",
+          "product_name_english": "M-72 (Mancozeb 75% WP Fungicide)",
+          "packing": "250 gm",
+          "quantity_inferred_from_columns": null,
+          "rate_per_kg_or_l": 500,
+          "amount_inr": 3050.85
+        },
+        {
+          "item_no": 2,
+          "product_code": null,
+          "product_name_gujarati": "સુપર સ્ટાર",
+          "product_name_english": "Super Star",
+          "packing": "500 gm",
+          "quantity_inferred_from_columns": null,
+          "rate_per_kg_or_l": 200,
+          "amount_inr": 3389.83
+        }
+      ],
+      "subtotal_inr": 6440.68,
+      "sgst_inr": 579.66,
+      "cgst_inr": 579.66,
+      "grand_total_inr": 7600.00,
+      "tax_verification": "3050.85 + 3389.83 = 6440.68; 6440.68 × 9% = 579.66; 6440.68 + 579.66 + 579.66 = 7600.00 ✓"
+    },
+    {
+      "bill_no": 101,
+      "date": "05/07/2026",
+      "date_formatted_iso": "2026-07-05",
+      "customer_name_gujarati": "રમણભાઈ ચૌધરી",
+      "customer_name_latin": "Ramanbhai Chaudhary",
+      "village_gujarati": "ઉમરપાડા",
+      "village_latin": "Umarpada",
+      "line_items": [
+        {
+          "item_no": 1,
+          "product_code": null,
+          "product_name_gujarati": "નુરન",
+          "product_name_english": "Nuran (Insecticide)",
+          "packing": "50 ml",
+          "quantity_inferred_from_columns": null,
+          "rate_per_kg_or_l": 100,
+          "amount_inr": 3389.83,
+          "amount_note": "Receipt's handwritten amount reads as 3389.83 (consistent with subtotal/tax chain). Initial domain reading of 3539.83 appears to be a digit misread."
+        },
+        {
+          "item_no": 2,
+          "product_code": "Trishul-71",
+          "product_name_gujarati": "ત્રિશુલ-૭૧",
+          "product_name_english": "Trishul-71",
+          "packing": "100 gm",
+          "quantity_inferred_from_columns": null,
+          "rate_per_kg_or_l": 100,
+          "amount_inr": 4237.29
+        }
+      ],
+      "subtotal_inr": 7627.12,
+      "sgst_inr": 686.44,
+      "cgst_inr": 686.44,
+      "grand_total_inr": 9000.00,
+      "tax_verification": "3389.83 + 4237.29 = 7627.12; 7627.12 × 9% = 686.44; 7627.12 + 686.44 + 686.44 = 9000.00 ✓"
+    },
+    {
+      "bill_no": 102,
+      "date": "03/07/2026",
+      "date_formatted_iso": "2026-07-03",
+      "customer_name_gujarati": "આલુભાઈ ચૌધરી",
+      "customer_name_latin": "Alubhai Chaudhary",
+      "village_gujarati": "માંડવી",
+      "village_latin": "Mandvi",
+      "line_items": [
+        {
+          "item_no": 1,
+          "product_code": "Trishul-71",
+          "product_name_gujarati": "ત્રિશુલ-૭૧",
+          "product_name_english": "Trishul-71",
+          "packing": "100 gm",
+          "quantity_inferred_from_columns": null,
+          "rate_per_kg_or_l": 500,
+          "amount_inr": 4237.29
+        },
+        {
+          "item_no": 2,
+          "product_code": null,
+          "product_name_gujarati": "સપોર્ટ",
+          "product_name_english": "Support (Plant Growth Regulator / Micronutrient)",
+          "packing": "500 ml",
+          "quantity_inferred_from_columns": null,
+          "rate_per_kg_or_l": 100,
+          "amount_inr": 847.46
+        }
+      ],
+      "subtotal_inr": 5084.75,
+      "sgst_inr": 457.62,
+      "cgst_inr": 457.62,
+      "grand_total_inr": 6000.00,
+      "tax_verification": "4237.29 + 847.46 = 5084.75; 5084.75 × 9% = 457.63 (receipt shows 457.62 — 1-paisa rounding by shopkeeper); 5084.75 + 457.62 + 457.62 = 5999.99 ≈ 6000.00 ✓",
+      "grand_total_note": "Receipt clearly writes 7600/9000/6000 as whole-rupee grand totals; the 1-paisa differences are absorbed in cash rounding."
+    }
+  ],
+  "summary": {
+    "invoice_count": 3,
+    "date_range": "02/07/2026 to 05/07/2026",
+    "total_subtotal_inr": 19152.55,
+    "total_sgst_inr": 1723.72,
+    "total_cgst_inr": 1723.72,
+    "total_gst_inr": 3447.44,
+    "total_grand_total_inr": 22600.00,
+    "distinct_customers": ["Vanabhai Chaudhary (Janvadi)", "Ramanbhai Chaudhary (Umarpada)", "Alubhai Chaudhary (Mandvi)"],
+    "products_sold": ["M-72 (Mancozeb)", "Super Star", "Nuran", "Trishul-71", "Support"]
+  }
+}
